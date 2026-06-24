@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "pr-reviews": {
+      "command": "python3",
+      "args": ["-m", "pr_reviews_mcp.server"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}",
+        "CODEBERG_TOKEN": "${CODEBERG_TOKEN}"
+      }
+    }
+  }
+}
