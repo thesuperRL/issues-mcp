@@ -1280,16 +1280,21 @@ async def call_tool(name: str, arguments: Any) -> list[TextContent]:
         raise ValueError(f"Unknown tool: {name}")
 
 
-def main():
+async def main():
     """
     Run the MCP server using stdio transport.
     
     This starts the server and handles communication with Cursor via
     standard input/output streams.
     """
-    import asyncio
-    asyncio.run(mcp.server.stdio.stdio_server(server))
+    async with mcp.server.stdio.stdio_server(server) as (read_stream, write_stream):
+        await server.run(
+            read_stream,
+            write_stream,
+            server.create_initialization_options()
+        )
 
 
 if __name__ == "__main__":
-    main()
+    import asyncio
+    asyncio.run(main())
