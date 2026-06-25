@@ -23,7 +23,7 @@ pr-reviews-mcp/
 
 ## Core Features
 
-### Two MCP Tools
+### Four MCP Tools
 
 1. **`check_pr_reviews`** - Complete PR analysis
    - All reviews (approved/changes requested/commented)
@@ -37,6 +37,20 @@ pr-reviews-mcp/
    - Change request count
    - Comment counts
    - List of reviewers requesting changes
+
+3. **`view_diff`** - Remote diff viewer
+   - Renders PR or commit diffs in GitHub-style HTML
+   - Opens automatically in browser
+   - Syntax highlighting and color-coded changes
+   - Dark theme matching GitHub's design
+   - Works with both PRs and individual commits
+
+4. **`view_local_diff`** - Local git diff viewer
+   - View uncommitted changes before committing
+   - Review staged changes before pushing
+   - Compare local branch to remote branches
+   - Same GitHub-style UI as remote diffs
+   - No network request needed
 
 ### Platform Support
 
@@ -61,9 +75,11 @@ Both platforms provide identical functionality through a unified interface.
 - Platform-specific logic isolated
 - Easy to add more platforms later
 
-### Why Two Tools?
+### Why Four Tools?
 - `check_pr_reviews`: Detailed analysis for investigation
 - `get_pr_status`: Quick status for triage
+- `view_diff`: Visual remote code review in browser
+- `view_local_diff`: Visual local changes review
 - Lets Cursor choose the right tool for the query
 
 ## Integration with Cursor
@@ -88,7 +104,10 @@ Add to `~/.cursor/mcp.json`:
 Then ask Cursor naturally:
 - "Check this PR for change requests"
 - "What's the review status?"
-- "Show me all conversations on the PR"
+- "Show me the diff for this PR"
+- "View changes in commit abc123"
+- "Show me my uncommitted changes"
+- "Compare my branch to origin/main"
 
 ## Code Quality
 
@@ -105,6 +124,7 @@ Then ask Cursor naturally:
 mcp>=1.0.0           # Model Context Protocol SDK
 pygithub>=2.1.1      # GitHub API wrapper
 httpx>=0.27.0        # Async HTTP for Codeberg
+requests>=2.31.0     # HTTP for GitHub diffs
 python-dotenv>=1.0.0 # Environment variable loading
 ```
 

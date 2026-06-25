@@ -6,6 +6,8 @@ An MCP (Model Context Protocol) server that lets Cursor check GitHub and Codeber
 
 - **`check_pr_reviews`**: Get complete review feedback, change requests, code comments, and conversations for a PR
 - **`get_pr_status`**: Quick summary of PR review status (approvals, change requests, comment counts)
+- **`view_diff`**: Render PR or commit diffs in a beautiful GitHub-style HTML viewer and open in browser
+- **`view_local_diff`**: View local git changes (uncommitted, staged, or vs remote) in browser
 
 ## Setup
 
@@ -93,12 +95,18 @@ Once configured, you can ask Cursor things like:
 - "Check the PR at https://github.com/owner/repo/pull/123 for change requests"
 - "What's the review status of https://codeberg.org/owner/repo/pulls/456?"
 - "Show me all conversations on this PR"
+- "Show me the diff for https://github.com/owner/repo/pull/123"
+- "View the changes in https://codeberg.org/owner/repo/commit/abc123"
+- "Show me my uncommitted changes"
+- "View my staged changes"
+- "Compare my branch to origin/main"
 
 The MCP server will fetch:
 - ✅ All reviews (approved, changes requested, comments)
 - 💬 Code-level review comments
 - 📝 General PR conversation comments
 - ⚠️ Change requests with reviewer feedback
+- 🎨 Beautiful diff viewer with GitHub-style UI
 
 **See [EXAMPLES.md](EXAMPLES.md) for more detailed usage examples and sample outputs.**
 
@@ -129,6 +137,37 @@ Quick summary of PR review status.
 - Number of change requests
 - Comment counts
 - List of reviewers requesting changes
+
+### view_diff
+
+Render PR or commit diff in a beautiful GitHub-style HTML viewer.
+
+**Input:**
+- `url`: PR URL or commit URL (e.g., `https://github.com/owner/repo/pull/123` or `https://github.com/owner/repo/commit/abc123`)
+
+**Returns:**
+- Opens HTML diff viewer in your browser
+- GitHub-style syntax highlighting
+- Shows all file changes with additions/deletions
+- Dark theme matching GitHub's design
+
+### view_local_diff
+
+View local git changes in browser with GitHub-style formatting.
+
+**Input:**
+- `repo_path`: Path to git repository (any directory inside works)
+- `diff_type`: (optional) Type of diff:
+  - `"uncommitted"` - Working directory changes (default)
+  - `"staged"` - Staged changes ready to commit
+  - `"branch"` - Compare current branch to remote
+- `branch`: (optional) Remote branch to compare against (e.g., `"origin/main"`)
+
+**Returns:**
+- Opens HTML diff viewer showing local changes
+- Same GitHub-style UI as remote diffs
+- No network request needed
+- Perfect for reviewing before committing
 
 ## Development
 

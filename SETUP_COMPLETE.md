@@ -121,12 +121,17 @@ Once Cursor is restarted, try:
    What's the review status of https://codeberg.org/owner/repo/pulls/123?
    ```
 
-3. **View all conversations:**
+3. **View diff in browser:**
    ```
-   Show me all review comments on https://codeberg.org/owner/repo/pulls/123
+   Show me the diff for https://codeberg.org/owner/repo/pulls/123
    ```
 
-Cursor will automatically detect the PR URL and call the appropriate MCP tool!
+4. **View commit changes:**
+   ```
+   Open the diff for https://codeberg.org/owner/repo/commit/abc123
+   ```
+
+Cursor will automatically detect the URL type and call the appropriate MCP tool!
 
 ---
 
