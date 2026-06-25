@@ -605,7 +605,7 @@ def generate_diff_html(diff_text: str, title: str, url: str) -> str:
         <div class="stats">
             {len(files)} file(s) changed
         </div>
-        <a href="{url}" target="_blank">View on platform →</a>
+        {f'<a href="{url}" target="_blank">View on platform →</a>' if url.startswith(('http://', 'https://')) else ''}
     </div>
 """
     
